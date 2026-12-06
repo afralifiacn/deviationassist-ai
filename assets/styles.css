@@ -188,3 +188,53 @@
   font-size: 0.8rem;
   text-align: center;
 }
+
+/* ---------- Sidebar navigation (st.navigation in app.py) ---------- */
+/* Tagline above the menu. Streamlit renders custom sidebar content below the
+   menu, so it is drawn here as part of the menu block. */
+[data-testid="stSidebarNav"]::before {
+  content: "AI-assisted deviation investigation for pharmaceutical quality teams";
+  display: block;
+  margin: -0.25rem 1rem 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #24475E;
+  color: #A9BFCC;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+[data-testid="stNavSectionHeader"] {
+  color: #6FC7D6 !important;
+  font-size: 0.7rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Active deviation box */
+.st-key-active_deviation {
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #24475E;
+  border-radius: 0.65rem;
+  background: #17394F;
+}
+.da-side-label {
+  color: #6FC7D6;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.da-side-title { color: #E8F0F5; font-size: 0.85rem; font-weight: 600; line-height: 1.4; }
+.da-side-badges { margin-top: 0.4rem; }
+.da-side-empty { color: #A9BFCC; font-size: 0.8rem; line-height: 1.45; }
+
+/* Dashboard metric tiles */
+[data-testid="stMetric"] {
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--da-border);
+  border-radius: 0.75rem;
+  background: #FFFFFF;
+  box-shadow: var(--da-shadow);
+}

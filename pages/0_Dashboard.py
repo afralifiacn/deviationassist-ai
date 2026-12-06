@@ -1,62 +1,23 @@
 
+"""Dashboard (home) page for DeviationAssist AI: deviation statistics and quick access."""
+
 import streamlit as st
-from services.database import get_all_deviations
+from services.database import get_all_deviations, seed_sample_deviations
+from services import ui
 
 st.set_page_config(
-    page_title="DeviationAssist AI",
-    page_icon="🧪",
+    page_title="Dashboard — DeviationAssist AI",
     layout="wide",
-    initial_sidebar_state="expanded"
+)
+ui.apply_theme()
+ui.page_header(
+    "Dashboard",
+    "DeviationAssist AI helps pharmaceutical QA teams document manufacturing "
+    "deviations and run a structured preliminary investigation: AI-assisted "
+    "findings, 5 Whys root cause analysis, and CAPA suggestions, all reviewed by you.",
 )
 
-# Custom styling
-st.markdown("""
-<style>
-    .main-title {
-        font-size: 32px;
-        font-weight: 700;
-        color: #2563EB;
-    }
-    .subtitle {
-        color: #64748B;
-        font-size: 15px;
-    }
-    div[data-testid="stMetric"] {
-        background-color: #F8FAFC;
-        padding: 18px;
-        border-radius: 12px;
-        border: 1px solid #E2E8F0;
-    }
-</style>
-""", unsafe_allow_html=True)
-
-# Sidebar
-with st.sidebar:
-    st.title("🧪 DeviationAssist AI")
-    st.caption("Pharmaceutical Quality Management")
-    st.divider()
-    st.markdown("### Navigation")
-    st.page_link("app.py", label="Dashboard", icon="🏠")
-    st.page_link("pages/1_Deviation_Management.py",
-                 label="Deviation Management", icon="📋")
-    st.page_link("pages/2_AI_Investigation.py",
-                 label="AI Investigation", icon="🤖")
-    st.page_link("pages/3_Root_Cause_Analysis.py",
-                 label="Root Cause Analysis", icon="🔍")
-    st.page_link("pages/4_CAPA_Generator.py",
-                 label="CAPA Generator", icon="🛠️")
-    st.page_link("pages/5_Report_Management.py",
-                 label="Report Management", icon="📄")
-
-# Dashboard
-st.markdown('<p class="main-title">Dashboard</p>',
-            unsafe_allow_html=True)
-st.markdown(
-    '<p class="subtitle">Overview of pharmaceutical deviation management</p>',
-    unsafe_allow_html=True
-)
-
-st.divider()
+seed_sample_deviations()
 
 deviations = get_all_deviations()
 
@@ -131,3 +92,5 @@ with col3:
         label="Root Cause Analysis",
         icon="🔍"
     )
+
+ui.footer()

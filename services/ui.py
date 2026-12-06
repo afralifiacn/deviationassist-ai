@@ -94,6 +94,32 @@ def status_badge(status: str | None) -> str:
     return badge(status, _STATUS_TONES.get(str(status or "").lower(), "gray"))
 
 
+def sidebar_context() -> None:
+    """Sidebar box showing the deviation currently selected for the workflow.
+
+    (The tagline above the menu is drawn by assets/styles.css.)
+
+    Pages store the selection in ``st.session_state["selected_deviation_record"]``.
+    """
+    record = st.session_state.get("selected_deviation_record")
+    with st.sidebar:
+        with st.container(key="active_deviation"):
+            st.html('<div class="da-side-label">Active deviation</div>')
+            if record:
+                title = html.escape(str(record.get("title") or "Untitled deviation"))
+                st.html(
+                    f'<div class="da-side-title">[{html.escape(str(record.get("id", "?")))}] '
+                    f"{title}</div>"
+                    f'<div class="da-side-badges">{severity_badge(record.get("severity"))} '
+                    f"{status_badge(record.get('status'))}</div>"
+                )
+            else:
+                st.html(
+                    '<div class="da-side-empty">None selected yet. Start in '
+                    "<b>Deviation Management</b> and choose a record.</div>"
+                )
+
+
 def footer() -> None:
     st.html(
         '<div class="da-footer">DeviationAssist AI · Educational decision-support '
