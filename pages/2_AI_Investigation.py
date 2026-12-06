@@ -15,6 +15,7 @@ import streamlit as st
 
 from services import ai_service
 from services import database as shared_database
+from services import ui
 
 # Temporary in-memory sample deviations used only when services/database.py
 # has not yet implemented deviation retrieval.
@@ -192,8 +193,8 @@ def _render_incident_details(deviation: dict[str, Any], dev_key: str) -> None:
         f"**Date:** {deviation.get('deviation_date') or deviation.get('date') or 'Not provided'}"
     )
     col2.markdown(f"**Category:** {deviation.get('category') or 'Not provided'}")
-    col2.markdown(f"**Severity:** {deviation.get('severity') or 'Not provided'}")
-    col3.markdown(f"**Status:** {deviation.get('status') or 'Not provided'}")
+    col2.markdown(f"**Severity:** {ui.severity_badge(deviation.get('severity'))}", unsafe_allow_html=True)
+    col3.markdown(f"**Status:** {ui.status_badge(deviation.get('status'))}", unsafe_allow_html=True)
     col3.markdown(
         f"**Area / Equipment:** "
         f"{deviation.get('area_or_equipment') or deviation.get('equipment') or 'Not provided'}"
@@ -414,7 +415,13 @@ def _render_human_review_section(entry: dict[str, Any], dev_key: str) -> None:
 def render_ai_investigation_page() -> None:
     """Render the AI Investigation workflow page."""
     st.set_page_config(page_title="AI Investigation — DeviationAssist AI", layout="wide")
-    st.title("AI-Assisted Deviation Investigation")
+    ui.apply_theme()
+    ui.page_header(
+        "AI-Assisted Deviation Investigation",
+        "Generate an incident summary, potential contributing factors, and investigation "
+        "questions, then record your reviewed findings.",
+        step=2,
+    )
     st.warning(
         "**Preliminary Decision-Support Only:** "
         f"{ai_service.STANDARD_DISCLAIMER}"
@@ -458,7 +465,8 @@ def render_ai_investigation_page() -> None:
     st.session_state["selected_deviation_id"] = selected_key
     st.session_state["selected_deviation_record"] = selected_deviation
 
-    _render_incident_details(selected_deviation, selected_key)
+    with ui.card("incident_details"):
+        _render_incident_details(selected_deviation, selected_key)
     st.divider()
 
     entry = _ensure_investigation_entry(selected_key)
@@ -553,3 +561,4 @@ def render_ai_investigation_page() -> None:
 
 
 render_ai_investigation_page()
+ui.footer()

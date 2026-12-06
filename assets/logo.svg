@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="232" height="40" viewBox="0 0 232 40" role="img" aria-label="DeviationAssist AI">
+  <rect x="2" y="4" width="32" height="32" rx="9" fill="#0E6E86"/>
+  <path d="M18 10.5 26 13.6v6.1c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6.1z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+  <path d="m14.2 19.8 2.7 2.7 5-5.2" fill="none" stroke="#6FC7D6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="44" y="26.5" font-family="'Plus Jakarta Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">DeviationAssist<tspan fill="#6FC7D6" dx="5">AI</tspan></text>
+</svg>

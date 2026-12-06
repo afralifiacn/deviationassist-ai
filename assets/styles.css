@@ -1,0 +1,190 @@
+/* DeviationAssist AI — shared component styles (see services/ui.py).
+   Base colours and fonts live in .streamlit/config.toml. */
+
+:root {
+  --da-navy: #0F2A3D;
+  --da-teal-dark: #0E5A70;
+  --da-teal: #0E6E86;
+  --da-teal-light: #6FC7D6;
+  --da-border: #D6E1E8;
+  --da-muted: #6B7C8A;
+  --da-shadow: 0 1px 2px rgba(15, 42, 61, 0.04), 0 6px 18px -8px rgba(15, 42, 61, 0.14);
+}
+
+/* ---------- Page frame ---------- */
+[data-testid="stMainBlockContainer"] {
+  padding-top: 4.75rem;  /* clear Streamlit's 3.5rem top toolbar */
+  max-width: 1280px;
+}
+
+/* ---------- Header banner ---------- */
+.st-key-page_header {
+  position: relative;
+  overflow: hidden;
+  gap: 0.35rem;
+  padding: 1.6rem 2rem 1.4rem;
+  margin-bottom: 0.75rem;
+  border-radius: 1rem;
+  background: linear-gradient(120deg, var(--da-navy) 0%, var(--da-teal-dark) 55%, var(--da-teal) 100%);
+  box-shadow: 0 12px 32px -14px rgba(15, 42, 61, 0.55);
+}
+.st-key-page_header::after {
+  content: "";
+  position: absolute;
+  right: -70px;
+  top: -90px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(111, 199, 214, 0.35), rgba(111, 199, 214, 0) 70%);
+  pointer-events: none;
+}
+.st-key-page_header [data-testid="stElementContainer"]:has(h1),
+.st-key-page_header [data-testid="stHeading"],
+.st-key-page_header [data-testid="stHeading"] [data-testid="stMarkdownContainer"] {
+  height: auto !important;
+  margin: 0 !important;  /* Streamlit pulls headings up with a -15px bottom margin */
+}
+.st-key-page_header h1 {
+  color: #FFFFFF !important;
+  padding: 0.1rem 0 0.15rem !important;
+  line-height: 1.2 !important;
+}
+.da-eyebrow {
+  color: var(--da-teal-light);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.da-subtitle {
+  margin: 0;
+  max-width: 60rem;
+  color: rgba(232, 240, 245, 0.88);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Workflow progress chips */
+.da-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+.da-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.22rem 0.75rem 0.22rem 0.3rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(232, 240, 245, 0.7);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.da-step b {
+  display: inline-grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 0.7rem;
+}
+.da-step.is-done { color: #E8F0F5; }
+.da-step.is-done b { background: var(--da-teal-light); color: var(--da-navy); }
+.da-step.is-current {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: var(--da-teal-dark);
+  font-weight: 600;
+}
+.da-step.is-current b { background: var(--da-teal); color: #FFFFFF; }
+.da-step-sep { color: rgba(232, 240, 245, 0.4); font-size: 0.9rem; }
+
+/* ---------- Card-style sections ---------- */
+[class*="st-key-card_"],
+[data-testid="stForm"],
+[data-testid="stExpander"] details {
+  background: #FFFFFF;
+  box-shadow: var(--da-shadow);
+}
+[class*="st-key-card_"] { padding: 1.1rem 1.25rem; }
+[data-testid="stForm"] { padding: 1.25rem 1.5rem; }
+[data-testid="stExpander"] summary { font-weight: 600; }
+[data-testid="stExpander"] summary:hover { color: var(--da-teal); }
+
+/* ---------- Tabs ---------- */
+[data-testid="stTabs"] [role="tablist"] {
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--da-border);
+}
+[data-testid="stTab"] {
+  padding: 0.55rem 1rem;
+  border-radius: 0.55rem 0.55rem 0 0;
+  font-weight: 500;
+}
+[data-testid="stTab"][aria-selected="true"] {
+  background: #E6F0F4;
+  font-weight: 600;
+}
+
+/* ---------- Buttons ---------- */
+[data-testid^="stBaseButton"] {
+  font-weight: 600;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+[data-testid="stBaseButton-primary"],
+[data-testid="stBaseButton-primaryFormSubmit"] {
+  box-shadow: 0 4px 12px -6px rgba(14, 110, 134, 0.7);
+}
+[data-testid^="stBaseButton"]:hover:not(:disabled) { transform: translateY(-1px); }
+
+/* ---------- Alerts, tables, dividers ---------- */
+[data-testid="stAlertContainer"] { border-radius: 0.65rem; }
+[data-testid="stDataFrame"] {
+  border-radius: 0.65rem;
+  overflow: hidden;
+  box-shadow: var(--da-shadow);
+}
+[data-testid="stMainBlockContainer"] hr { border-color: var(--da-border); }
+[data-testid="stMainBlockContainer"] h3 { color: var(--da-navy); }
+
+/* ---------- Badges ---------- */
+.da-badge {
+  display: inline-block;
+  padding: 0.08rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.6;
+  vertical-align: middle;
+}
+.da-badge--red    { background: #FBE5E7; color: #A3303A; }
+.da-badge--orange { background: #FDEBD8; color: #9A520F; }
+.da-badge--green  { background: #E2F3EA; color: #23704A; }
+.da-badge--blue   { background: #E3EEFB; color: #1F5A99; }
+.da-badge--violet { background: #EEEAFB; color: #5A4AA0; }
+.da-badge--gray   { background: #EBEFF2; color: #4A5A68; }
+
+/* ---------- Sidebar ---------- */
+[data-testid="stSidebarNav"] a {
+  margin: 1px 0.5rem;
+  border-radius: 0.5rem;
+}
+[data-testid="stSidebarNav"] a[aria-current="page"] {
+  background: rgba(111, 199, 214, 0.16);
+}
+
+/* ---------- Footer ---------- */
+.da-footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--da-border);
+  color: var(--da-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}

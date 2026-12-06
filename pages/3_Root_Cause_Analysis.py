@@ -23,6 +23,7 @@ import streamlit as st
 
 from services import ai_service
 from services import database as shared_database
+from services import ui
 
 MAX_WHYS = 5
 PRELIMINARY_STATUS = "Preliminary — Pending QA Review"
@@ -282,8 +283,8 @@ def _render_incident_details(deviation: dict[str, Any], dev_key: str) -> None:
             f"**Date:** {deviation.get('deviation_date') or deviation.get('date') or 'Not provided'}"
         )
         col2.markdown(f"**Category:** {deviation.get('category') or 'Not provided'}")
-        col2.markdown(f"**Severity:** {deviation.get('severity') or 'Not provided'}")
-        col3.markdown(f"**Status:** {deviation.get('status') or 'Not provided'}")
+        col2.markdown(f"**Severity:** {ui.severity_badge(deviation.get('severity'))}", unsafe_allow_html=True)
+        col3.markdown(f"**Status:** {ui.status_badge(deviation.get('status'))}", unsafe_allow_html=True)
         col3.markdown(
             "**Area / Equipment:** "
             f"{deviation.get('area_or_equipment') or deviation.get('equipment') or 'Not provided'}"
@@ -361,7 +362,7 @@ def _render_why_steps(
         _init_widget(a_key, why["answer"])
         _init_widget(e_key, why["evidence"])
 
-        with st.container(border=True):
+        with ui.card(f"why_{step}"):
             st.markdown(f"**Why {step}**")
             why["question"] = st.text_input("Question", key=q_key)
             why["answer"] = st.text_area(
@@ -510,7 +511,13 @@ def _render_saved_summary(entry: dict[str, Any], dev_key: str) -> None:
 def render_root_cause_analysis_page() -> None:
     """Render the Root Cause Analysis (5 Whys) page."""
     st.set_page_config(page_title="Root Cause Analysis — DeviationAssist AI", layout="wide")
-    st.title("Root Cause Analysis — 5 Whys")
+    ui.apply_theme()
+    ui.page_header(
+        "Root Cause Analysis — 5 Whys",
+        "Work from the problem statement to a probable root cause, one \"why\" at a time, "
+        "with evidence for each step.",
+        step=3,
+    )
     st.warning(
         "**Preliminary Decision-Support Only:** "
         f"{ai_service.STANDARD_DISCLAIMER}"
@@ -571,3 +578,4 @@ def render_root_cause_analysis_page() -> None:
 
 
 render_root_cause_analysis_page()
+ui.footer()

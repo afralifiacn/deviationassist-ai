@@ -14,7 +14,7 @@ from typing import Any
 import pandas as pd
 import streamlit as st
 
-from services import database
+from services import database, ui
 
 _TABLE_DISPLAY_COLUMNS: tuple[str, ...] = (
     "id",
@@ -193,8 +193,8 @@ def _render_deviation_details(deviation: dict[str, Any]) -> None:
     col1.markdown(f"**Deviation ID:** `{deviation.get('id')}`")
     col1.markdown(f"**Date:** {deviation.get('deviation_date') or 'Not provided'}")
     col2.markdown(f"**Category:** {deviation.get('category') or 'Not provided'}")
-    col2.markdown(f"**Severity:** {deviation.get('severity') or 'Not provided'}")
-    col3.markdown(f"**Status:** {deviation.get('status') or 'Not provided'}")
+    col2.markdown(f"**Severity:** {ui.severity_badge(deviation.get('severity'))}", unsafe_allow_html=True)
+    col3.markdown(f"**Status:** {ui.status_badge(deviation.get('status'))}", unsafe_allow_html=True)
     col3.markdown(
         f"**Area / Equipment:** {deviation.get('area_or_equipment') or 'Not provided'}"
     )
@@ -301,7 +301,8 @@ def _render_records_tab(has_any_records: bool) -> None:
         st.rerun()
 
     st.divider()
-    _render_deviation_details(chosen_record)
+    with ui.card("deviation_details"):
+        _render_deviation_details(chosen_record)
 
 
 def _render_create_tab() -> None:
@@ -403,10 +404,12 @@ def _render_edit_tab(all_records: list[dict[str, Any]]) -> None:
 def render_deviation_management_page() -> None:
     """Render the Deviation Management workflow page."""
     st.set_page_config(page_title="Deviation Management — DeviationAssist AI", layout="wide")
-    st.title("Deviation Management")
-    st.caption(
+    ui.apply_theme()
+    ui.page_header(
+        "Deviation Management",
         "Record pharmaceutical deviation incidents, update existing records, and "
-        "select a deviation for AI Investigation and Root Cause Analysis."
+        "select a deviation for AI Investigation and Root Cause Analysis.",
+        step=1,
     )
 
     database.init_db()
@@ -432,3 +435,4 @@ def render_deviation_management_page() -> None:
 
 
 render_deviation_management_page()
+ui.footer()
