@@ -51,3 +51,8 @@ textColor = "#E8F0F5"
 primaryColor = "#6FC7D6"              # bright teal for the active page
 borderColor = "#24475E"
 codeBackgroundColor = "#17394F"
+
+[client]
+# Hide the Deploy button and developer-only menu items (rerun, clear cache).
+# Set to "auto" temporarily if you need those while developing.
+toolbarMode = "viewer"
