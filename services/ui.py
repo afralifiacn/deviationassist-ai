@@ -19,6 +19,7 @@ Colours come from .streamlit/config.toml; layout pieces from assets/styles.css.
 
 from __future__ import annotations
 
+import base64
 import html
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -29,6 +30,7 @@ import streamlit as st
 
 _ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
 _STYLESHEET = _ASSETS_DIR / "styles.css"
+_BACKGROUND = _ASSETS_DIR / "background.svg"
 _LOGO = _ASSETS_DIR / "logo.svg"
 _LOGO_ICON = _ASSETS_DIR / "logo_icon.svg"
 
@@ -67,7 +69,11 @@ _STEPPER_SLOT = "_ui_stepper_slot"
 
 def apply_theme() -> None:
     """Inject the shared stylesheet and sidebar logo. Call right after set_page_config."""
-    st.html(f"<style>{_STYLESHEET.read_text(encoding='utf-8')}</style>")
+    background = base64.b64encode(_BACKGROUND.read_bytes()).decode("ascii")
+    css = _STYLESHEET.read_text(encoding="utf-8").replace(
+        "__BACKGROUND_SVG__", f"data:image/svg+xml;base64,{background}"
+    )
+    st.html(f"<style>{css}</style>")
     st.logo(str(_LOGO), icon_image=str(_LOGO_ICON), size="large")
 
 

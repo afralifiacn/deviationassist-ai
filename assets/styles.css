@@ -12,6 +12,13 @@
 }
 
 /* ---------- Page frame ---------- */
+/* Geometric backdrop (assets/background.svg, inlined by services/ui.apply_theme).
+   Anchored to the main area's top-left, so it starts beside the sidebar. */
+[data-testid="stMain"] {
+  background: #FAFBFC url("__BACKGROUND_SVG__") left top / cover no-repeat;
+}
+[data-testid="stHeader"] { background: transparent; }
+
 [data-testid="stMainBlockContainer"] {
   padding-top: 4.75rem;  /* clear Streamlit's 3.5rem top toolbar */
   max-width: 1280px;
