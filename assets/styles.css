@@ -269,3 +269,8 @@
 [data-testid="stSidebar"] [data-testid="stBaseButton-primary"] * {
   color: var(--da-navy) !important;
 }
+
+/* Section title with icon (Home statistics) */
+.da-section-title { display: flex; align-items: center; gap: 0.6rem; margin: 0.5rem 0 0.25rem; }
+.da-section-title img { width: 2rem; height: 2rem; flex: none; }
+.da-section-title h3 { margin: 0; padding: 0; color: var(--da-navy); }

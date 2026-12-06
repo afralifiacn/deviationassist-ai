@@ -1,10 +1,22 @@
 """Home page for DeviationAssist AI: start or continue an investigation, plus statistics."""
 
+import base64
 import html
+from pathlib import Path
 
+import pandas as pd
 import streamlit as st
-from services.database import get_all_deviations, seed_sample_deviations
-from services import ui
+from services.database import DEVIATION_STATUSES, get_all_deviations, seed_sample_deviations
+from services import charts, ui
+
+# Inline SVG is stripped by st.html's sanitiser, so the icon goes in as an <img> data URI.
+_CHART_ICON = (
+    '<img alt="" src="data:image/svg+xml;base64,'
+    + base64.b64encode(
+        (Path(__file__).resolve().parent.parent / "assets" / "icon_bar_chart.svg").read_bytes()
+    ).decode()
+    + '">'
+)
 
 st.set_page_config(
     page_title="Home — DeviationAssist AI",
@@ -125,7 +137,9 @@ investigation_count = sum(
     1 for d in deviations if d["status"] == "Under Investigation"
 )
 closed_count = sum(1 for d in deviations if d["status"] == "Closed")
-st.subheader("Deviation Overview")
+st.html(
+    f'<div class="da-section-title">{_CHART_ICON}<h3>Deviation Overview</h3></div>'
+)
 
 col1, col2, col3, col4 = st.columns(4)
 
@@ -136,32 +150,45 @@ col4.metric("Closed", closed_count)
 
 st.divider()
 
+status_counts: dict[str, int] = {}
+category_counts: dict[str, int] = {}
+for d in deviations:
+    status_counts[d["status"]] = status_counts.get(d["status"], 0) + 1
+    category_counts[d["category"]] = category_counts.get(d["category"], 0) + 1
+
+
+def _chart_card(key: str, title: str, counts: dict[str, int], category_title: str, order=None) -> None:
+    with ui.card(key):
+        st.subheader(title, anchor=False)
+        if not counts:
+            st.info("No deviation data available yet.")
+            return
+        st.altair_chart(
+            charts.count_bar_chart(counts, category_title=category_title, order=order),
+            theme=None,
+            width="stretch",
+        )
+        with st.expander("View as table"):
+            rows = list(order or counts)
+            st.dataframe(
+                pd.DataFrame(
+                    {category_title: rows, "Deviations": [counts.get(r, 0) for r in rows]}
+                ),
+                hide_index=True,
+                width="stretch",
+            )
+
+
 left, right = st.columns(2)
-
 with left:
-    st.subheader("Deviation Status")
-
-    status_counts = {}
-    for d in deviations:
-        status = d["status"]
-        status_counts[status] = status_counts.get(status, 0) + 1
-
-    if status_counts:
-        st.bar_chart(status_counts)
-    else:
-        st.info("No deviation data available yet.")
-
+    _chart_card(
+        "chart_status", "Deviation Status", status_counts, "Status",
+        order=[s for s in DEVIATION_STATUSES],
+    )
 with right:
-    st.subheader("Deviation Categories")
-
-    category_counts = {}
-    for d in deviations:
-        category = d["category"]
-        category_counts[category] = category_counts.get(category, 0) + 1
-
-    if category_counts:
-        st.bar_chart(category_counts)
-    else:
-        st.info("No deviation data available yet.")
+    _chart_card(
+        "chart_categories", "Deviation Categories", category_counts, "Category",
+        order=sorted(category_counts, key=lambda c: (-category_counts[c], c)),
+    )
 
 ui.footer()
