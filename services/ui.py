@@ -31,8 +31,12 @@ import streamlit as st
 _ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
 _STYLESHEET = _ASSETS_DIR / "styles.css"
 _BACKGROUND = _ASSETS_DIR / "background.svg"
+_WATERMARK = _ASSETS_DIR / "watermark.svg"
 _LOGO = _ASSETS_DIR / "logo.svg"
 _LOGO_ICON = _ASSETS_DIR / "logo_icon.svg"
+
+# Browser-tab favicon: pass as page_icon to every st.set_page_config call.
+PAGE_ICON = str(_ASSETS_DIR / "favicon.png")
 
 HOME_PAGE = "pages/0_Dashboard.py"
 
@@ -69,10 +73,10 @@ _STEPPER_SLOT = "_ui_stepper_slot"
 
 def apply_theme() -> None:
     """Inject the shared stylesheet and sidebar logo. Call right after set_page_config."""
-    background = base64.b64encode(_BACKGROUND.read_bytes()).decode("ascii")
-    css = _STYLESHEET.read_text(encoding="utf-8").replace(
-        "__BACKGROUND_SVG__", f"data:image/svg+xml;base64,{background}"
-    )
+    css = _STYLESHEET.read_text(encoding="utf-8")
+    for placeholder, svg in (("__BACKGROUND_SVG__", _BACKGROUND), ("__WATERMARK_SVG__", _WATERMARK)):
+        encoded = base64.b64encode(svg.read_bytes()).decode("ascii")
+        css = css.replace(placeholder, f"data:image/svg+xml;base64,{encoded}")
     st.html(f"<style>{css}</style>")
     st.logo(str(_LOGO), icon_image=str(_LOGO_ICON), size="large")
 

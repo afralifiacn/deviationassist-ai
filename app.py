@@ -11,7 +11,11 @@ import streamlit as st
 
 from services import ui
 
-st.set_page_config(page_title="DeviationAssist AI", layout="wide")
+st.set_page_config(
+    page_title="DeviationAssist AI",
+    layout="wide",
+    page_icon=ui.PAGE_ICON,
+)
 
 home = st.Page(
     ui.HOME_PAGE, title="Home", icon=":material/home:", url_path="home", default=True

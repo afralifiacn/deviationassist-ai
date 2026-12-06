@@ -21,6 +21,7 @@ _CHART_ICON = (
 st.set_page_config(
     page_title="Home — DeviationAssist AI",
     layout="wide",
+    page_icon=ui.PAGE_ICON,
 )
 ui.apply_theme()
 ui.page_header(

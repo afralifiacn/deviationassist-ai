@@ -414,7 +414,11 @@ def _render_human_review_section(entry: dict[str, Any], dev_key: str) -> None:
 
 def render_ai_investigation_page() -> None:
     """Render the AI Investigation workflow page."""
-    st.set_page_config(page_title="AI Investigation — DeviationAssist AI", layout="wide")
+    st.set_page_config(
+        page_title="AI Investigation — DeviationAssist AI",
+        layout="wide",
+        page_icon=ui.PAGE_ICON,
+    )
     ui.apply_theme()
     ui.page_header(
         "AI-Assisted Deviation Investigation",

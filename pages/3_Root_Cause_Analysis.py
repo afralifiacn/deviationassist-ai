@@ -510,7 +510,11 @@ def _render_saved_summary(entry: dict[str, Any], dev_key: str) -> None:
 
 def render_root_cause_analysis_page() -> None:
     """Render the Root Cause Analysis (5 Whys) page."""
-    st.set_page_config(page_title="Root Cause Analysis — DeviationAssist AI", layout="wide")
+    st.set_page_config(
+        page_title="Root Cause Analysis — DeviationAssist AI",
+        layout="wide",
+        page_icon=ui.PAGE_ICON,
+    )
     ui.apply_theme()
     ui.page_header(
         "Root Cause Analysis — 5 Whys",

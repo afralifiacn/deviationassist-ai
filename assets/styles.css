@@ -12,10 +12,16 @@
 }
 
 /* ---------- Page frame ---------- */
-/* Geometric backdrop (assets/background.svg, inlined by services/ui.apply_theme).
-   Anchored to the main area's top-left, so it starts beside the sidebar. */
+/* Geometric backdrop (assets/background.svg) anchored to the main area's top-left,
+   so it starts beside the sidebar, plus a faint emblem watermark (assets/watermark.svg)
+   in the bottom-right corner, pushed partly off-screen. Both inlined by services/ui.apply_theme. */
 [data-testid="stMain"] {
-  background: #FAFBFC url("__BACKGROUND_SVG__") left top / cover no-repeat;
+  --da-watermark: min(30vw, 46vh);
+  background:
+    url("__WATERMARK_SVG__")
+      right calc(var(--da-watermark) * -0.18) bottom calc(var(--da-watermark) * -0.18)
+      / var(--da-watermark) no-repeat,
+    #FAFBFC url("__BACKGROUND_SVG__") left top / cover no-repeat;
 }
 [data-testid="stHeader"] { background: transparent; }
 

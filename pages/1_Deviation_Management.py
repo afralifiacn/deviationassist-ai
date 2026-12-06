@@ -403,7 +403,11 @@ def _render_edit_tab(all_records: list[dict[str, Any]]) -> None:
 
 def render_deviation_management_page() -> None:
     """Render the Deviation Management workflow page."""
-    st.set_page_config(page_title="Deviation Management — DeviationAssist AI", layout="wide")
+    st.set_page_config(
+        page_title="Deviation Management — DeviationAssist AI",
+        layout="wide",
+        page_icon=ui.PAGE_ICON,
+    )
     ui.apply_theme()
     ui.page_header(
         "Deviation Management",
