@@ -1,5 +1,6 @@
 
 import streamlit as st
+from services.database import get_all_deviations
 
 st.set_page_config(
     page_title="DeviationAssist AI",
@@ -57,14 +58,22 @@ st.markdown(
 
 st.divider()
 
+deviations = get_all_deviations()
+
+total_deviations = len(deviations)
+open_count = sum(1 for d in deviations if d["status"] == "Open")
+investigation_count = sum(
+    1 for d in deviations if d["status"] == "Under Investigation"
+)
+closed_count = sum(1 for d in deviations if d["status"] == "Closed")
 st.subheader("Deviation Overview")
 
 col1, col2, col3, col4 = st.columns(4)
 
-col1.metric("Total Deviations", "0")
-col2.metric("Open", "0")
-col3.metric("Under Investigation", "0")
-col4.metric("Closed", "0")
+col1.metric("Total Deviations", total_deviations)
+col2.metric("Open", open_count)
+col3.metric("Under Investigation", investigation_count)
+col4.metric("Closed", closed_count)
 
 st.divider()
 
@@ -72,11 +81,29 @@ left, right = st.columns(2)
 
 with left:
     st.subheader("Deviation Status")
-    st.info("Deviation status statistics will appear here.")
+
+    status_counts = {}
+    for d in deviations:
+        status = d["status"]
+        status_counts[status] = status_counts.get(status, 0) + 1
+
+    if status_counts:
+        st.bar_chart(status_counts)
+    else:
+        st.info("No deviation data available yet.")
 
 with right:
     st.subheader("Deviation Categories")
-    st.info("Deviation category statistics will appear here.")
+
+    category_counts = {}
+    for d in deviations:
+        category = d["category"]
+        category_counts[category] = category_counts.get(category, 0) + 1
+
+    if category_counts:
+        st.bar_chart(category_counts)
+    else:
+        st.info("No deviation data available yet.")
 
 st.divider()
 
