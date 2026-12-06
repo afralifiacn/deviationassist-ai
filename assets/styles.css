@@ -65,46 +65,6 @@
   line-height: 1.5;
 }
 
-/* Workflow progress chips */
-.da-steps {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem;
-  margin-top: 0.5rem;
-}
-.da-step {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.22rem 0.75rem 0.22rem 0.3rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(232, 240, 245, 0.7);
-  font-size: 0.78rem;
-  white-space: nowrap;
-}
-.da-step b {
-  display: inline-grid;
-  place-items: center;
-  width: 1.3rem;
-  height: 1.3rem;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  font-size: 0.7rem;
-}
-.da-step.is-done { color: #E8F0F5; }
-.da-step.is-done b { background: var(--da-teal-light); color: var(--da-navy); }
-.da-step.is-current {
-  background: #FFFFFF;
-  border-color: #FFFFFF;
-  color: var(--da-teal-dark);
-  font-weight: 600;
-}
-.da-step.is-current b { background: var(--da-teal); color: #FFFFFF; }
-.da-step-sep { color: rgba(232, 240, 245, 0.4); font-size: 0.9rem; }
-
 /* ---------- Card-style sections ---------- */
 [class*="st-key-card_"],
 [data-testid="stForm"],
@@ -170,15 +130,6 @@
 .da-badge--violet { background: #EEEAFB; color: #5A4AA0; }
 .da-badge--gray   { background: #EBEFF2; color: #4A5A68; }
 
-/* ---------- Sidebar ---------- */
-[data-testid="stSidebarNav"] a {
-  margin: 1px 0.5rem;
-  border-radius: 0.5rem;
-}
-[data-testid="stSidebarNav"] a[aria-current="page"] {
-  background: rgba(111, 199, 214, 0.16);
-}
-
 /* ---------- Footer ---------- */
 .da-footer {
   margin-top: 3rem;
@@ -187,27 +138,6 @@
   color: var(--da-muted);
   font-size: 0.8rem;
   text-align: center;
-}
-
-/* ---------- Sidebar navigation (st.navigation in app.py) ---------- */
-/* Tagline above the menu. Streamlit renders custom sidebar content below the
-   menu, so it is drawn here as part of the menu block. */
-[data-testid="stSidebarNav"]::before {
-  content: "AI-assisted deviation investigation for pharmaceutical quality teams";
-  display: block;
-  margin: -0.25rem 1rem 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid #24475E;
-  color: #A9BFCC;
-  font-size: 0.8rem;
-  line-height: 1.45;
-}
-[data-testid="stNavSectionHeader"] {
-  color: #6FC7D6 !important;
-  font-size: 0.7rem !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 /* Active deviation box */
@@ -237,4 +167,105 @@
   border-radius: 0.75rem;
   background: #FFFFFF;
   box-shadow: var(--da-shadow);
+}
+
+/* ---------- Workflow progress bar (in the banner, services/ui.step_nav) ---------- */
+.st-key-stepper { margin-top: 0.6rem; flex-wrap: wrap; }
+.st-key-stepper button {
+  min-height: 0;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(232, 240, 245, 0.78);
+  font-size: 0.8rem;
+  font-weight: 500;
+  box-shadow: none;
+}
+.st-key-stepper button:hover:not(:disabled) {
+  border-color: var(--da-teal-light);
+  background: rgba(111, 199, 214, 0.18);
+  color: #FFFFFF;
+}
+.st-key-stepper [class*="_done"] button {
+  border-color: rgba(111, 199, 214, 0.55);
+  color: #E8F0F5;
+}
+.st-key-stepper [class*="_current"] button,
+.st-key-stepper [class*="_current"] button:disabled {
+  border-color: #FFFFFF;
+  background: #FFFFFF;
+  color: var(--da-teal-dark);
+  font-weight: 700;
+  opacity: 1;
+  cursor: default;
+}
+
+/* ---------- Back / Continue row at the bottom of each step ---------- */
+.st-key-step_nav {
+  margin-top: 2.5rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--da-border);
+  border-radius: 0.75rem;
+  background: #FFFFFF;
+  box-shadow: var(--da-shadow);
+}
+.st-key-step_nav_next button { padding-left: 1.4rem; padding-right: 1.4rem; }
+
+/* ---------- Sidebar ---------- */
+.da-tagline {
+  margin: -0.25rem 0 0.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #24475E;
+  color: #A9BFCC;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] { border-radius: 0.5rem; }
+[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"][aria-current="page"] {
+  background: rgba(111, 199, 214, 0.16);
+}
+
+/* Progress segments (sidebar box and Home) */
+.da-progress { display: flex; gap: 4px; margin-top: 0.75rem; }
+.da-progress-seg { flex: 1; height: 6px; border-radius: 3px; background: rgba(127, 150, 166, 0.35); }
+.da-progress-seg.is-done { background: var(--da-teal-light); }
+.da-progress-label { margin-top: 0.35rem; color: #A9BFCC; font-size: 0.75rem; }
+[data-testid="stMain"] .da-progress-seg.is-done { background: var(--da-teal); }
+[data-testid="stMain"] .da-progress-label { color: var(--da-muted); }
+
+/* ---------- Home ---------- */
+.da-home-active { line-height: 1.45; }
+.da-how {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.da-how-step {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--da-border);
+  border-radius: 0.75rem;
+  background: #FFFFFF;
+  box-shadow: var(--da-shadow);
+  font-size: 0.9rem;
+}
+.da-how-step p { margin: 0.3rem 0 0; color: var(--da-muted); font-size: 0.82rem; line-height: 1.45; }
+.da-how-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background: #E6F0F4;
+  color: var(--da-teal-dark);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+@media (max-width: 900px) { .da-how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Sidebar primary button: the sidebar's light-teal accent needs dark text for contrast. */
+[data-testid="stSidebar"] [data-testid="stBaseButton-primary"],
+[data-testid="stSidebar"] [data-testid="stBaseButton-primary"] * {
+  color: var(--da-navy) !important;
 }

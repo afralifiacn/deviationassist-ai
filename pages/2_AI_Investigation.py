@@ -418,8 +418,8 @@ def render_ai_investigation_page() -> None:
     ui.apply_theme()
     ui.page_header(
         "AI-Assisted Deviation Investigation",
-        "Generate an incident summary, potential contributing factors, and investigation "
-        "questions, then record your reviewed findings.",
+        "Generate AI suggestions for this deviation, review and edit them, then "
+        "confirm and save your reviewed findings.",
         step=2,
     )
     st.warning(
@@ -453,12 +453,8 @@ def render_ai_investigation_page() -> None:
     preselected_id = st.session_state.get("selected_deviation_id")
     default_index = keys.index(str(preselected_id)) if str(preselected_id) in keys else 0
 
-    selected_key = st.selectbox(
-        "Select Deviation Record",
-        options=keys,
-        index=default_index,
-        format_func=lambda k: labels[k],
-        key="ai_inv_deviation_selector",
+    selected_key = ui.deviation_switcher(
+        keys, labels, default_index, key="ai_inv_deviation_selector"
     )
     selected_deviation = deviations[keys.index(selected_key)]
 
@@ -561,4 +557,5 @@ def render_ai_investigation_page() -> None:
 
 
 render_ai_investigation_page()
+ui.step_nav(2)
 ui.footer()

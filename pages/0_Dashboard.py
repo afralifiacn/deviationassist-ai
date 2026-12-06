@@ -1,26 +1,124 @@
+"""Home page for DeviationAssist AI: start or continue an investigation, plus statistics."""
 
-"""Dashboard (home) page for DeviationAssist AI: deviation statistics and quick access."""
+import html
 
 import streamlit as st
 from services.database import get_all_deviations, seed_sample_deviations
 from services import ui
 
 st.set_page_config(
-    page_title="Dashboard — DeviationAssist AI",
+    page_title="Home — DeviationAssist AI",
     layout="wide",
 )
 ui.apply_theme()
 ui.page_header(
-    "Dashboard",
-    "DeviationAssist AI helps pharmaceutical QA teams document manufacturing "
-    "deviations and run a structured preliminary investigation: AI-assisted "
-    "findings, 5 Whys root cause analysis, and CAPA suggestions, all reviewed by you.",
+    "Welcome to DeviationAssist AI",
+    "Investigate pharmaceutical manufacturing deviations step by step: record what "
+    "happened, review AI-assisted findings, find the root cause with 5 Whys, and plan "
+    "CAPA. The AI suggests; you review and decide.",
 )
 
 seed_sample_deviations()
 
 deviations = get_all_deviations()
 
+# ---------------------------------------------------------------- Get started
+start_col, continue_col = st.columns(2)
+
+with start_col, ui.card("home_start"):
+    st.subheader("Start a new investigation", anchor=False)
+    st.write(
+        "Record a deviation that happened during manufacturing, or pick one "
+        "that is already recorded."
+    )
+    if st.button("Record or select a deviation →", type="primary", key="home_start_btn"):
+        st.switch_page(ui.WORKFLOW[0].page)
+
+with continue_col, ui.card("home_continue"):
+    st.subheader("Continue where you left off", anchor=False)
+    active = ui.active_deviation()
+    if active:
+        st.html(
+            f'<div class="da-home-active"><b>[{html.escape(str(active.get("id")))}] '
+            f'{html.escape(str(active.get("title") or "Untitled deviation"))}</b>'
+            f'<div class="da-side-badges">{ui.severity_badge(active.get("severity"))} '
+            f'{ui.status_badge(active.get("status"))}</div></div>'
+            + ui.progress_html(active.get("id"))
+        )
+        upcoming = ui.next_step(active.get("id"))
+        if st.button(f"Continue: {upcoming.name} →", key="home_continue_btn"):
+            st.switch_page(upcoming.page)
+    else:
+        st.write(
+            "No investigation in progress yet. Start one, or open a deviation "
+            "from the list below."
+        )
+
+# ---------------------------------------------------------------- How it works
+_STEP_HINTS = (
+    "Record what happened, where, and the immediate action taken.",
+    "AI drafts a summary, possible contributing factors, and questions. You review them.",
+    "Ask \"why\" step by step to reach a cause you can act on.",
+    "Draft corrective and preventive actions from your findings.",
+    "Save and export the investigation report as PDF.",
+)
+st.subheader("How it works", anchor=False)
+st.html(
+    '<div class="da-how">'
+    + "".join(
+        f'<div class="da-how-step"><span class="da-how-num">{step.number}</span>'
+        f"<b>{step.name}</b><p>{hint}</p></div>"
+        for step, hint in zip(ui.WORKFLOW, _STEP_HINTS)
+    )
+    + "</div>"
+)
+
+# ---------------------------------------------------------------- Deviation list
+st.subheader("Your deviations", anchor=False)
+st.caption("Select a row to open that investigation at its next step.")
+if deviations:
+    rows = [
+        {
+            "ID": d["id"],
+            "Title": d["title"],
+            "Severity": d["severity"],
+            "Status": d["status"],
+            "Progress": sum(ui.step_progress(d["id"])),
+        }
+        for d in deviations
+    ]
+    table = st.dataframe(
+        rows,
+        hide_index=True,
+        width="stretch",
+        on_select="rerun",
+        selection_mode="single-row",
+        key="home_deviation_table",
+        column_config={
+            "ID": st.column_config.NumberColumn(width="small"),
+            "Progress": st.column_config.ProgressColumn(
+                "Progress", min_value=0, max_value=len(ui.WORKFLOW),
+                format=f"%d of {len(ui.WORKFLOW)} steps",
+            ),
+        },
+    )
+    picked = table.selection.rows
+    if picked:
+        record = deviations[picked[0]]
+        upcoming = ui.next_step(record["id"])
+        if st.button(
+            f"Open [{record['id']}] {record['title']}: continue at {upcoming.name} →",
+            type="primary",
+            key="home_open_btn",
+        ):
+            ui.set_active_deviation(record)
+            st.switch_page(upcoming.page)
+else:
+    st.info("No deviations recorded yet. Use **Start a new investigation** above.")
+
+st.divider()
+
+# ---------------------------------------------------------------- Statistics
 total_deviations = len(deviations)
 open_count = sum(1 for d in deviations if d["status"] == "Open")
 investigation_count = sum(
@@ -65,32 +163,5 @@ with right:
         st.bar_chart(category_counts)
     else:
         st.info("No deviation data available yet.")
-
-st.divider()
-
-st.subheader("Quick Access")
-
-col1, col2, col3 = st.columns(3)
-
-with col1:
-    st.page_link(
-        "pages/1_Deviation_Management.py",
-        label="Manage Deviations",
-        icon="📋"
-    )
-
-with col2:
-    st.page_link(
-        "pages/2_AI_Investigation.py",
-        label="AI Investigation",
-        icon="🤖"
-    )
-
-with col3:
-    st.page_link(
-        "pages/3_Root_Cause_Analysis.py",
-        label="Root Cause Analysis",
-        icon="🔍"
-    )
 
 ui.footer()

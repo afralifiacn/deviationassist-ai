@@ -689,8 +689,8 @@ def render_capa_generator_page() -> None:
     ui.apply_theme()
     ui.page_header(
         "CAPA Generator",
-        "Turn investigation and root cause findings into corrective and preventive "
-        "actions, reviewed and owned by your team.",
+        "Draft corrective and preventive actions from your findings, review each "
+        "one, then save the CAPA plan.",
         step=4,
     )
     st.warning(
@@ -721,12 +721,8 @@ def render_capa_generator_page() -> None:
     preselected_id = st.session_state.get("selected_deviation_id")
     default_index = keys.index(str(preselected_id)) if str(preselected_id) in keys else 0
 
-    selected_key = st.selectbox(
-        "Select Deviation Record",
-        options=keys,
-        index=default_index,
-        format_func=lambda k: labels[k],
-        key="capa_deviation_selector",
+    selected_key = ui.deviation_switcher(
+        keys, labels, default_index, key="capa_deviation_selector"
     )
     selected_deviation = deviations[keys.index(selected_key)]
 
@@ -777,4 +773,5 @@ def render_capa_generator_page() -> None:
 
 
 render_capa_generator_page()
+ui.step_nav(4)
 ui.footer()

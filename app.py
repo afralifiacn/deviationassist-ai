@@ -1,7 +1,10 @@
-"""DeviationAssist AI entry point: defines sidebar navigation and runs the chosen page.
+"""DeviationAssist AI entry point: registers the pages, draws the sidebar, runs the chosen page.
 
-Start the app with ``streamlit run app.py``. Page content lives in pages/;
-add a new page by adding an ``st.Page`` entry below.
+Start the app with ``streamlit run app.py``.
+
+The sidebar lists places (Home, All Deviations, Reports). The investigation
+steps are reached through the progress bar and Back / Continue buttons on each
+step page (see services/ui.py), so the app reads as one guided flow.
 """
 
 import streamlit as st
@@ -10,55 +13,25 @@ from services import ui
 
 st.set_page_config(page_title="DeviationAssist AI", layout="wide")
 
-navigation = st.navigation(
-    {
-        "": [
-            st.Page(
-                "pages/0_Dashboard.py",
-                title="Dashboard",
-                icon=":material/space_dashboard:",
-                url_path="dashboard",
-                default=True,
-            ),
-        ],
-        "Investigation workflow": [
-            st.Page(
-                "pages/1_Deviation_Management.py",
-                title="1 · Deviation Management",
-                icon=":material/assignment_add:",
-                url_path="Deviation_Management",
-            ),
-            st.Page(
-                "pages/2_AI_Investigation.py",
-                title="2 · AI Investigation",
-                icon=":material/manage_search:",
-                url_path="AI_Investigation",
-            ),
-            st.Page(
-                "pages/3_Root_Cause_Analysis.py",
-                title="3 · Root Cause Analysis",
-                icon=":material/account_tree:",
-                url_path="Root_Cause_Analysis",
-            ),
-            st.Page(
-                "pages/4_CAPA_Generator.py",
-                title="4 · CAPA Generator",
-                icon=":material/build_circle:",
-                url_path="CAPA_Generator",
-            ),
-        ],
-        "Output": [
-            st.Page(
-                "pages/5_Report_Management.py",
-                title="Report Management",
-                icon=":material/description:",
-                url_path="Report_Management",
-            ),
-        ],
-    }
+home = st.Page(
+    ui.HOME_PAGE, title="Home", icon=":material/home:", url_path="home", default=True
 )
+steps = [
+    st.Page(step.page, title=step.name, url_path=step.name.replace(" ", "_"))
+    for step in ui.WORKFLOW
+]
+navigation = st.navigation([home, *steps], position="hidden")
 
 ui.apply_theme()
+with st.sidebar:
+    st.html(
+        '<div class="da-tagline">AI-assisted deviation investigation for '
+        "pharmaceutical quality teams</div>"
+    )
+    st.page_link(home, label="Home", icon=":material/home:")
+    st.page_link(steps[0], label="All Deviations", icon=":material/folder_open:")
+    st.page_link(steps[-1], label="Reports", icon=":material/description:")
+
 navigation.run()
 # After the page runs, so a deviation selected on this interaction shows immediately.
 ui.sidebar_context()

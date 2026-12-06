@@ -407,8 +407,8 @@ def render_deviation_management_page() -> None:
     ui.apply_theme()
     ui.page_header(
         "Deviation Management",
-        "Record pharmaceutical deviation incidents, update existing records, and "
-        "select a deviation for AI Investigation and Root Cause Analysis.",
+        "Choose the deviation you want to investigate and click \"Select for "
+        "Investigation Workflow\", or record a new one in the Create tab.",
         step=1,
     )
 
@@ -435,4 +435,5 @@ def render_deviation_management_page() -> None:
 
 
 render_deviation_management_page()
+ui.step_nav(1)
 ui.footer()

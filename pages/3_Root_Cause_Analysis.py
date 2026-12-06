@@ -514,8 +514,8 @@ def render_root_cause_analysis_page() -> None:
     ui.apply_theme()
     ui.page_header(
         "Root Cause Analysis — 5 Whys",
-        "Work from the problem statement to a probable root cause, one \"why\" at a time, "
-        "with evidence for each step.",
+        "Ask \"why\" step by step, with evidence, until you reach a cause you can "
+        "act on. Then save your analysis.",
         step=3,
     )
     st.warning(
@@ -542,12 +542,8 @@ def render_root_cause_analysis_page() -> None:
     preselected_id = st.session_state.get("selected_deviation_id")
     default_index = keys.index(str(preselected_id)) if str(preselected_id) in keys else 0
 
-    selected_key = st.selectbox(
-        "Select Deviation Record",
-        options=keys,
-        index=default_index,
-        format_func=lambda k: labels[k],
-        key="rca_deviation_selector",
+    selected_key = ui.deviation_switcher(
+        keys, labels, default_index, key="rca_deviation_selector"
     )
     deviation = deviations[keys.index(selected_key)]
     st.session_state["selected_deviation_id"] = selected_key
@@ -578,4 +574,5 @@ def render_root_cause_analysis_page() -> None:
 
 
 render_root_cause_analysis_page()
+ui.step_nav(3)
 ui.footer()
