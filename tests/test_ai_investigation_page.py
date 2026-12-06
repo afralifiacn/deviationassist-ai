@@ -12,6 +12,20 @@ from services import ai_service, database
 PAGE_PATH = str(
     Path(__file__).resolve().parent.parent / "pages" / "2_AI_Investigation.py"
 )
+_DB_READERS = ("get_all_deviations", "get_deviations", "list_deviations")
+
+
+@pytest.fixture(autouse=True)
+def _force_sample_mode(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Hide shared-database readers so sample-mode tests stay deterministic.
+
+    Prevents tests that verify built-in sample deviations (DEV-SAMPLE-*) from
+    reading a local SQLite file or switching behavior when services/database.py
+    provides get_all_deviations(). Database-mode tests explicitly patch
+    database.get_all_deviations back in.
+    """
+    for reader_name in _DB_READERS:
+        monkeypatch.delattr(database, reader_name, raising=False)
 
 
 def _ok_response(task: str, data: dict, **extra: object) -> dict:
@@ -79,6 +93,10 @@ def test_selecting_second_deviation_updates_session_state() -> None:
     assert (
         "Missing secondary verification signature"
         in at.session_state["selected_deviation_record"]["title"]
+    )
+    assert (
+        "second operator signature"
+        in at.session_state["selected_deviation_record"]["description"]
     )
 
 
@@ -234,22 +252,66 @@ def test_loads_from_shared_database_when_available(
 ) -> None:
     db_records = [
         {
-            "id": "DB-101",
+            "id": 1,
             "title": "Database-backed deviation record",
             "description": "Loaded from shared database service during integration.",
             "deviation_date": "2026-12-01",
             "category": "Packaging",
             "severity": "Major",
             "status": "Open",
-        }
+            "area_or_equipment": "Blister Line #1",
+            "product_or_batch": "Amoxicillin 500mg / Batch A-312",
+            "immediate_action": "Line paused for QA check.",
+            "created_at": "2026-12-01T08:00:00+00:00",
+            "updated_at": "2026-12-01T08:00:00+00:00",
+        },
+        {
+            "id": 2,
+            "title": "Second numeric database deviation",
+            "description": "Secondary database deviation for selector and key testing.",
+            "deviation_date": "2026-12-02",
+            "category": "Equipment",
+            "severity": "Minor",
+            "status": "Under Investigation",
+            "area_or_equipment": "Tablet Coater #2",
+            "product_or_batch": "Paracetamol 500mg / Batch B-204",
+            "immediate_action": "Sensor inspection requested.",
+            "created_at": "2026-12-02T09:00:00+00:00",
+            "updated_at": "2026-12-02T09:00:00+00:00",
+        },
     ]
-    monkeypatch.setattr(database, "get_all_deviations", lambda: db_records, raising=False)
+    monkeypatch.setattr(
+        database,
+        "get_all_deviations",
+        lambda *a, **k: db_records,
+        raising=False,
+    )
 
     at = AppTest.from_file(PAGE_PATH, default_timeout=15).run()
 
     assert not at.exception
-    assert at.session_state["selected_deviation_id"] == "DB-101"
+    assert not any("sample deviations" in i.value for i in at.info)
+    assert at.session_state["selected_deviation_id"] == "1"
     assert (
         at.session_state["selected_deviation_record"]["title"]
         == "Database-backed deviation record"
     )
+    assert at.button(key="btn_summary_1") is not None
+
+    at.selectbox(key="ai_inv_deviation_selector").select("2").run()
+    assert not at.exception
+    assert at.session_state["selected_deviation_id"] == "2"
+    assert (
+        at.session_state["selected_deviation_record"]["title"]
+        == "Second numeric database deviation"
+    )
+    assert at.button(key="btn_summary_2") is not None
+
+
+def test_empty_database_shows_warning(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(database, "get_all_deviations", lambda *a, **k: [], raising=False)
+
+    at = AppTest.from_file(PAGE_PATH, default_timeout=15).run()
+
+    assert not at.exception
+    assert any("No deviation records available" in w.value for w in at.warning)
