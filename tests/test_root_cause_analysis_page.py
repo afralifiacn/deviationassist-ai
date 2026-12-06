@@ -9,11 +9,25 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from services import ai_service
+from services import database
 
 PAGE_PATH = str(
     Path(__file__).resolve().parent.parent / "pages" / "3_Root_Cause_Analysis.py"
 )
 DEV = "DEV-SAMPLE-001"
+_DB_READERS = ("get_all_deviations", "get_deviations", "list_deviations")
+
+
+@pytest.fixture(autouse=True)
+def _force_sample_mode(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Hide shared-database readers so the page uses its built-in sample data.
+
+    Keeps these tests deterministic (stable DEV-SAMPLE-* keys) whether or not
+    services/database.py provides get_all_deviations(), and independent of any
+    local SQLite file.
+    """
+    for name in _DB_READERS:
+        monkeypatch.delattr(database, name, raising=False)
 
 
 def _response(success: bool, data: dict | None = None, error: str | None = None) -> dict:
@@ -202,3 +216,43 @@ def test_uses_reviewed_investigation_findings_as_context(
     _button(at, f"rca_ai_btn_{DEV}_1").click().run()
 
     assert captured["reviewed_contributing_factors"] == "- Sensor drift"
+
+
+def test_database_mode_uses_numeric_ids(monkeypatch: pytest.MonkeyPatch) -> None:
+    records = [
+        {
+            "id": 1,
+            "title": "Granulation endpoint exceeded",
+            "description": "Wet granulation ran past validated endpoint time.",
+            "category": "Process",
+            "status": "Open",
+        },
+        {
+            "id": 2,
+            "title": "Label count mismatch",
+            "description": "Reconciliation found 12 missing labels.",
+            "category": "Packaging",
+            "status": "Open",
+        },
+    ]
+    monkeypatch.setattr(database, "get_all_deviations", lambda *a, **k: records, raising=False)
+
+    at = _run()
+
+    assert not at.exception
+    assert not any("sample deviations" in i.value for i in at.info)
+    assert at.text_area(key="rca_answer_1_1") is not None
+    assert at.text_area(key="rca_problem_1").value.startswith("Granulation endpoint")
+
+    at.selectbox(key="rca_deviation_selector").select("2").run()
+    assert not at.exception
+    assert at.text_area(key="rca_answer_2_1") is not None
+
+
+def test_empty_database_shows_warning(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(database, "get_all_deviations", lambda *a, **k: [], raising=False)
+
+    at = _run()
+
+    assert not at.exception
+    assert any("No deviation records available" in w.value for w in at.warning)
