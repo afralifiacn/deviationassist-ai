@@ -448,7 +448,7 @@ def _render_save_section(
     st.subheader("Review & Save")
     st.info(
         "**Temporary Storage Notice:** `services/database.py` does not yet provide "
-        "RCA storage. Saved analyses are kept in Streamlit session state "
+        "RCA storage (`save_rca_result`). Saved analyses are kept in Streamlit session state "
         "(`st.session_state['rca_results']`) for this session only."
     )
 
@@ -519,8 +519,8 @@ def render_root_cause_analysis_page() -> None:
     deviations, source_mode = _load_deviations()
     if source_mode == "sample":
         st.info(
-            "Shared database records are not available yet (`services/database.py` "
-            "is currently empty). Displaying built-in sample deviations."
+            "Shared database records are not available (`services/database.py` "
+            "provides no deviation reader). Displaying built-in sample deviations."
         )
     elif source_mode == "session":
         st.info("Loaded deviation records from current session state.")
