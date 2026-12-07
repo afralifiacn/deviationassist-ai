@@ -1,6 +1,6 @@
 /* Deon, the DeviationAssist AI mascot (see services/mascot.py).
    Sprite frames, left to right: 0 closed, 1 "A", 2 "I", 3 "U", 4 "E", 5 "O", 6 blink.
-   The sprite and error images are inlined by services/mascot.build_css. */
+   The sprite, error and wave images are inlined by services/mascot.build_css. */
 
 .da-mascot {
   --da-fw: 150px;  /* mascot width: change this one value to resize */
@@ -99,7 +99,100 @@
 .da-dots span:nth-child(2) { animation-delay: 0.2s; }
 .da-dots span:nth-child(3) { animation-delay: 0.4s; }
 
+/* Wave (Home page): waves a few times, then holds still. Click Deon to wave again.
+   deon_wave.webp is a 2-frame sheet: frame 0 = Deon, frame 1 = the little motion
+   lines and sparks beside his hand. A hidden checkbox flips on every click and
+   swaps between two identical keyframe sets (-a / -b); changing the animation
+   name is what restarts the wave. No JavaScript needed. */
+.da-mascot--wave {
+  --da-fw: 150px;  /* Deon's width on the Home page */
+  --da-wave-img: url("__MASCOT_WAVE__");
+  position: relative;
+}
+.da-mascot--wave .da-mascot-fig {
+  aspect-ratio: 354 / 460;
+  cursor: pointer;
+  border-radius: 1rem;
+  -webkit-tap-highlight-color: transparent;
+}
+.da-wave-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+.da-wave-toggle:focus-visible + .da-mascot-fig {
+  outline: 2px solid var(--da-blue, #2F80ED);
+  outline-offset: 3px;
+}
+.da-wave-stage {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 94%;
+  animation: da-wave-a 2.6s ease-in-out 1;
+}
+.da-wave-body,
+.da-wave-arcs {
+  position: absolute;
+  inset: 0;
+  background: var(--da-wave-img) 0 0 / 200% 100% no-repeat;
+}
+.da-wave-arcs {
+  background-position: 100% 0;
+  opacity: 0;
+  animation: da-arcs-a 2.6s linear 1;
+}
+.da-wave-toggle:checked + .da-mascot-fig .da-wave-stage { animation-name: da-wave-b; }
+.da-wave-toggle:checked + .da-mascot-fig .da-wave-arcs  { animation-name: da-arcs-b; }
+
+@keyframes da-wave-a {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  8%  { transform: rotate(-4deg) translateY(-3px); }
+  20% { transform: rotate(4deg) translateY(0); }
+  32% { transform: rotate(-4deg) translateY(-3px); }
+  44% { transform: rotate(4deg) translateY(0); }
+  56% { transform: rotate(-3.5deg) translateY(-3px); }
+  68% { transform: rotate(3deg) translateY(0); }
+  80% { transform: rotate(-1.5deg) translateY(-1px); }
+}
+@keyframes da-wave-b {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  8%  { transform: rotate(-4deg) translateY(-3px); }
+  20% { transform: rotate(4deg) translateY(0); }
+  32% { transform: rotate(-4deg) translateY(-3px); }
+  44% { transform: rotate(4deg) translateY(0); }
+  56% { transform: rotate(-3.5deg) translateY(-3px); }
+  68% { transform: rotate(3deg) translateY(0); }
+  80% { transform: rotate(-1.5deg) translateY(-1px); }
+}
+@keyframes da-arcs-a {
+  0%, 100% { opacity: 0; transform: translateX(0); }
+  8%  { opacity: 1; transform: translateX(0); }
+  20% { opacity: 0; transform: translateX(-5px); }
+  32% { opacity: 1; transform: translateX(0); }
+  44% { opacity: 0; transform: translateX(-5px); }
+  56% { opacity: 1; transform: translateX(0); }
+  68% { opacity: 0; transform: translateX(-5px); }
+  80% { opacity: 0.8; transform: translateX(0); }
+  90% { opacity: 0; transform: translateX(-4px); }
+}
+@keyframes da-arcs-b {
+  0%, 100% { opacity: 0; transform: translateX(0); }
+  8%  { opacity: 1; transform: translateX(0); }
+  20% { opacity: 0; transform: translateX(-5px); }
+  32% { opacity: 1; transform: translateX(0); }
+  44% { opacity: 0; transform: translateX(-5px); }
+  56% { opacity: 1; transform: translateX(0); }
+  68% { opacity: 0; transform: translateX(-5px); }
+  80% { opacity: 0.8; transform: translateX(0); }
+  90% { opacity: 0; transform: translateX(-4px); }
+}
+
 /* Respect "reduce motion": show a still mascot */
 @media (prefers-reduced-motion: reduce) {
-  .da-mascot-sprite, .da-mascot-fig, .da-dots span { animation: none !important; }
+  .da-mascot-sprite, .da-mascot-fig, .da-dots span,
+  .da-wave-stage, .da-wave-arcs { animation: none !important; }
 }

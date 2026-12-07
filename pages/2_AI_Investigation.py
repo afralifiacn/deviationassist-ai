@@ -15,6 +15,7 @@ import streamlit as st
 
 from services import ai_service
 from services import database as shared_database
+from services import mascot
 from services import ui
 
 # Temporary in-memory sample deviations used only when services/database.py
@@ -420,6 +421,7 @@ def render_ai_investigation_page() -> None:
         page_icon=ui.PAGE_ICON,
     )
     ui.apply_theme()
+    mascot.apply_css()
     ui.page_header(
         "AI-Assisted Deviation Investigation",
         "Generate AI suggestions for this deviation, review and edit them, then "
@@ -472,6 +474,7 @@ def render_ai_investigation_page() -> None:
     entry = _ensure_investigation_entry(selected_key)
 
     st.subheader("Generate Preliminary AI Investigation Assistance")
+    mascot_slot = mascot.slot()
     additional_context = st.text_input(
         "Optional Additional Context for Contributing Factors",
         key=f"additional_context_{selected_key}",
@@ -490,8 +493,10 @@ def render_ai_investigation_page() -> None:
         key=f"btn_summary_{selected_key}",
         use_container_width=True,
     ):
+        mascot.show(mascot_slot, "thinking")
         with st.spinner("Generating preliminary incident summary..."):
             result = ai_service.generate_incident_summary(selected_deviation)
+        mascot.show(mascot_slot, mascot.state_for(result))
         entry["feedback"]["summary"] = result
         if result["success"]:
             entry["ai_suggestions"]["summary"] = result
@@ -501,11 +506,13 @@ def render_ai_investigation_page() -> None:
         key=f"btn_factors_{selected_key}",
         use_container_width=True,
     ):
+        mascot.show(mascot_slot, "thinking")
         with st.spinner("Generating potential contributing factors..."):
             result = ai_service.generate_contributing_factors(
                 selected_deviation,
                 additional_context=additional_context or None,
             )
+        mascot.show(mascot_slot, mascot.state_for(result))
         entry["feedback"]["contributing_factors"] = result
         if result["success"]:
             entry["ai_suggestions"]["contributing_factors"] = result
@@ -525,12 +532,14 @@ def render_ai_investigation_page() -> None:
                 )
                 if item.get("factor")
             ]
+        mascot.show(mascot_slot, "thinking")
         with st.spinner("Generating suggested investigation questions..."):
             result = ai_service.generate_investigation_questions(
                 selected_deviation,
                 contributing_factors=factors_arg,
                 focus_area=focus_area or None,
             )
+        mascot.show(mascot_slot, mascot.state_for(result))
         entry["feedback"]["investigation_questions"] = result
         if result["success"]:
             entry["ai_suggestions"]["investigation_questions"] = result
@@ -543,6 +552,7 @@ def render_ai_investigation_page() -> None:
             height=80,
         )
         if st.button("Generate Follow-Up Questions", key=f"btn_followup_{selected_key}"):
+            mascot.show(mascot_slot, "thinking")
             with st.spinner("Generating follow-up questions..."):
                 result = ai_service.generate_followup_questions(
                     selected_deviation,
@@ -550,6 +560,7 @@ def render_ai_investigation_page() -> None:
                     purpose="investigation",
                     max_questions=3,
                 )
+            mascot.show(mascot_slot, mascot.state_for(result))
             entry["feedback"]["followup_questions"] = result
             if result["success"]:
                 entry["ai_suggestions"]["followup_questions"] = result

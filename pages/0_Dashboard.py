@@ -7,7 +7,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 from services.database import DEVIATION_STATUSES, get_all_deviations, seed_sample_deviations
-from services import charts, ui
+from services import charts, mascot, ui
 
 # Inline SVG is stripped by st.html's sanitiser, so the icon goes in as an <img> data URI.
 _CHART_ICON = (
@@ -24,12 +24,14 @@ st.set_page_config(
     page_icon=ui.PAGE_ICON,
 )
 ui.apply_theme()
+mascot.apply_css()
 ui.page_header(
     "Welcome to DeviationAssist AI",
     "Investigate pharmaceutical manufacturing deviations step by step: record what "
     "happened, review AI-assisted findings, find the root cause with 5 Whys, and plan "
     "CAPA. The AI suggests; you review and decide.",
 )
+mascot.slot("wave")
 
 seed_sample_deviations()
 
