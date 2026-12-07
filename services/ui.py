@@ -28,6 +28,8 @@ from typing import Callable, Iterator
 
 import streamlit as st
 
+from services.cursor import inject_cursor
+
 _ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
 _STYLESHEET = _ASSETS_DIR / "styles.css"
 _BACKGROUND = _ASSETS_DIR / "background.svg"
@@ -78,6 +80,7 @@ def apply_theme() -> None:
         encoded = base64.b64encode(svg.read_bytes()).decode("ascii")
         css = css.replace(placeholder, f"data:image/svg+xml;base64,{encoded}")
     st.html(f"<style>{css}</style>")
+    inject_cursor()
     st.logo(str(_LOGO), icon_image=str(_LOGO_ICON), size="large")
 
 
