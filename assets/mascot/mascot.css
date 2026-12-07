@@ -1,0 +1,105 @@
+/* Devi, the DeviationAssist AI mascot (see services/mascot.py).
+   Sprite frames, left to right: 0 closed, 1 "A", 2 "I", 3 "U", 4 "E", 5 "O", 6 blink.
+   The sprite and error images are inlined by services/mascot.build_css. */
+
+.da-mascot {
+  --da-fw: 150px;  /* mascot width: change this one value to resize */
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.25rem 0 0.75rem;
+}
+.da-mascot-fig {
+  flex: none;
+  width: var(--da-fw);
+  aspect-ratio: 240 / 202;
+}
+.da-mascot-sprite {
+  width: 100%;
+  height: 100%;
+  background: url("__MASCOT_SPRITE__") 0 0 / 700% 100% no-repeat;
+}
+.da-mascot--error .da-mascot-fig {
+  width: calc(var(--da-fw) * 290 / 240);
+  aspect-ratio: 290 / 202;
+}
+.da-mascot--error .da-mascot-sprite {
+  background: url("__MASCOT_ERROR__") center / 100% 100% no-repeat;
+}
+
+/* Speech bubble */
+.da-mascot-bubble {
+  position: relative;
+  max-width: 34rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--da-border, #D6E1E8);
+  border-radius: 0.9rem;
+  background: #FFFFFF;
+  box-shadow: var(--da-shadow, 0 6px 18px -8px rgba(15, 42, 61, 0.14));
+  color: var(--da-navy, #0F2A3D);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.da-mascot-bubble::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-left: 1px solid var(--da-border, #D6E1E8);
+  border-bottom: 1px solid var(--da-border, #D6E1E8);
+  background: #FFFFFF;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* Idle: closed mouth, blinks now and then */
+@keyframes da-blink {
+  0%   { background-position: 0 0; }
+  93%  { background-position: 100% 0; }
+  97%  { background-position: 0 0; }
+  100% { background-position: 0 0; }
+}
+.da-mascot--idle .da-mascot-sprite { animation: da-blink 4.5s step-end infinite; }
+
+/* Talking: mouth shapes in a fixed pseudo-random order (about 5 s), then closes */
+@keyframes da-talk {
+  0%   { background-position: 16.6667% 0; }  /* A */
+  8%   { background-position: 66.6667% 0; }  /* E */
+  16%  { background-position: 83.3333% 0; }  /* O */
+  24%  { background-position: 33.3333% 0; }  /* I */
+  32%  { background-position: 66.6667% 0; }  /* E */
+  40%  { background-position: 16.6667% 0; }  /* A */
+  48%  { background-position: 50% 0; }       /* U */
+  56%  { background-position: 66.6667% 0; }  /* E */
+  64%  { background-position: 83.3333% 0; }  /* O */
+  72%  { background-position: 16.6667% 0; }  /* A */
+  80%  { background-position: 33.3333% 0; }  /* I */
+  88%  { background-position: 0 0; }         /* closed */
+  100% { background-position: 0 0; }
+}
+@keyframes da-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3px); }
+}
+.da-mascot--talking .da-mascot-sprite { animation: da-talk 1.4s step-end 4 forwards; }
+.da-mascot--talking .da-mascot-fig { animation: da-bob 0.7s ease-in-out 8; }
+
+/* Thinking: head tilts, three dots bounce in the bubble */
+@keyframes da-tilt {
+  0%, 100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(3deg); }
+}
+@keyframes da-dot {
+  0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+  30%           { opacity: 1; transform: translateY(-3px); }
+}
+.da-mascot--thinking .da-mascot-fig { transform-origin: 50% 90%; animation: da-tilt 1.6s ease-in-out infinite; }
+.da-dots span { display: inline-block; margin-left: 0.15rem; font-weight: 700; animation: da-dot 1.2s infinite; }
+.da-dots span:nth-child(2) { animation-delay: 0.2s; }
+.da-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+/* Respect "reduce motion": show a still mascot */
+@media (prefers-reduced-motion: reduce) {
+  .da-mascot-sprite, .da-mascot-fig, .da-dots span { animation: none !important; }
+}
