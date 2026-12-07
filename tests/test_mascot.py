@@ -79,5 +79,63 @@ def test_reduced_motion_also_stops_the_wave() -> None:
 
 
 def test_asset_files_exist() -> None:
-    for path in (mascot._CSS_FILE, mascot._SPRITE_FILE, mascot._ERROR_FILE, mascot._WAVE_FILE):
+    for path in (
+        mascot._CSS_FILE,
+        mascot._SPRITE_FILE,
+        mascot._ERROR_FILE,
+        mascot._WAVE_FILE,
+        mascot._VOICE_FILE,
+    ):
         assert path.is_file(), path
+
+
+def test_markup_tells_the_speech_script_what_to_say() -> None:
+    markup = mascot.build_markup("talking")
+    assert 'data-state="talking"' in markup
+    assert 'data-voice="off"' in markup  # silent unless asked
+    assert "preliminary suggestion" in markup
+    assert 'data-voice="on"' in mascot.build_markup("talking", voice=True)
+
+
+def test_only_ai_states_speak_on_their_own() -> None:
+    for state in ("thinking", "talking", "error"):
+        assert 'data-auto="1"' in mascot.build_markup(state)
+    for state in ("idle", "wave"):
+        assert 'data-auto="0"' in mascot.build_markup(state)
+
+
+def test_spoken_text_is_escaped_inside_the_attribute() -> None:
+    markup = mascot.build_markup("talking", 'Say "hi" <b>')
+    assert 'data-say="Say &quot;hi&quot; &lt;b&gt;"' in markup
+
+
+def test_wave_speech_does_not_read_out_the_click_hint() -> None:
+    assert "Click" not in mascot.SPOKEN["wave"]
+    assert "Click" not in mascot.build_markup("wave").split("data-say=")[1].split(">")[0]
+
+
+def test_voice_script_installs_once_and_uses_browser_speech() -> None:
+    js = mascot.build_voice_js()
+    assert "speechSynthesis" in js
+    assert "__deonVoice" in js
+    assert "</script" not in js
+
+
+def test_voice_follows_session_state_and_defaults_to_off(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(mascot.st, "session_state", {})
+    assert mascot.voice_enabled() is False
+    monkeypatch.setattr(mascot.st, "session_state", {mascot.VOICE_KEY: True})
+    assert mascot.voice_enabled() is True
+
+
+def test_apply_voice_is_harmless_on_streamlit_without_javascript_support(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def old_html(body: str, **kwargs: object) -> None:
+        if kwargs:
+            raise TypeError("unexpected keyword argument")
+
+    monkeypatch.setattr(mascot.st, "html", old_html)
+    mascot.apply_voice()  # must not raise

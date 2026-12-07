@@ -9,7 +9,7 @@ step page (see services/ui.py), so the app reads as one guided flow.
 
 import streamlit as st
 
-from services import ui
+from services import mascot, ui
 
 st.set_page_config(
     page_title="DeviationAssist AI",
@@ -35,6 +35,8 @@ with st.sidebar:
     st.page_link(home, label="Home", icon=":material/home:")
     st.page_link(steps[0], label="All Deviations", icon=":material/folder_open:")
     st.page_link(steps[-1], label="Reports", icon=":material/description:")
+    mascot.voice_toggle()
+    mascot.apply_voice()
 
 navigation.run()
 # After the page runs, so a deviation selected on this interaction shows immediately.
