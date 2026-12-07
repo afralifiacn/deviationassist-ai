@@ -1,4 +1,4 @@
-"""Devi, the DeviationAssist AI mascot.
+"""Deon, the DeviationAssist AI mascot.
 
 A small animated helper for AI-powered pages. It has four states:
 
@@ -12,14 +12,14 @@ Everything is CSS, so there is no JavaScript and no extra dependency. Usage::
     from services import mascot
 
     mascot.apply_css()                      # once per page run, after ui.apply_theme()
-    slot = mascot.slot()                    # draws Devi (idle) where you call it
+    slot = mascot.slot()                    # draws Deon (idle) where you call it
 
     mascot.show(slot, "thinking")
     with st.spinner("..."):
         result = ai_service.generate_incident_summary(deviation)
     mascot.show(slot, mascot.state_for(result))
 
-Devi only ever presents suggestions as preliminary; edit ``MESSAGES`` to change
+Deon only ever presents suggestions as preliminary; edit ``MESSAGES`` to change
 the speech bubble text. Images and CSS live in ``assets/mascot/``.
 """
 
@@ -35,11 +35,11 @@ import streamlit as st
 
 _ASSET_DIR = Path(__file__).resolve().parent.parent / "assets" / "mascot"
 _CSS_FILE = _ASSET_DIR / "mascot.css"
-_SPRITE_FILE = _ASSET_DIR / "devi_sprite.webp"
-_ERROR_FILE = _ASSET_DIR / "devi_error.webp"
+_SPRITE_FILE = _ASSET_DIR / "deon_sprite.webp"
+_ERROR_FILE = _ASSET_DIR / "deon_error.webp"
 
 MESSAGES: dict[str, str] = {
-    "idle": "Hi, I'm Devi! Pick a deviation, then ask me for a preliminary suggestion.",
+    "idle": "Hi, I'm Deon! Pick a deviation, then ask me for a preliminary suggestion.",
     "thinking": "Let me think about this",
     "talking": (
         "Here's a preliminary suggestion. "
@@ -71,7 +71,7 @@ def build_markup(state: str, message: str | None = None) -> str:
         text += '<span class="da-dots"><span>.</span><span>.</span><span>.</span></span>'
     return (
         f'<div class="da-mascot da-mascot--{state}" role="img" '
-        'aria-label="Devi, the DeviationAssist AI mascot">'
+        'aria-label="Deon, the DeviationAssist AI mascot">'
         '<div class="da-mascot-fig"><div class="da-mascot-sprite"></div></div>'
         f'<div class="da-mascot-bubble">{text}</div>'
         "</div>"
@@ -90,12 +90,12 @@ def apply_css() -> None:
 
 
 def show(placeholder: Any, state: str, message: str | None = None) -> None:
-    """Draw Devi in ``state`` inside ``placeholder`` (an ``st.empty()``)."""
+    """Draw Deon in ``state`` inside ``placeholder`` (an ``st.empty()``)."""
     placeholder.html(build_markup(state, message))
 
 
 def slot(state: str = "idle", message: str | None = None) -> Any:
-    """Reserve a spot on the page, draw Devi there, and return the placeholder."""
+    """Reserve a spot on the page, draw Deon there, and return the placeholder."""
     placeholder = st.empty()
     show(placeholder, state, message)
     return placeholder
