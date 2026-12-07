@@ -6,7 +6,7 @@ The tour follows one investigation from start to finish: **Deviation #1, "Tablet
 
 > **About the AI output in these screenshots:** the summaries, contributing factors, questions and CAPA suggestions shown below are illustrative sample responses, prepared for this walkthrough. They were not generated live by the LLM. When you run the app with a Gemini API key, it generates its own output for each deviation. Everything else (layout, workflow, review steps, saved results and the exported PDF) is the real app.
 >
-> *Screenshots last updated: 7 December 2026, from `main` at commit `47704c9`.*
+> *Screenshots last updated: 7 December 2026, from `main` at commit `8b900cf`.*
 
 ## Contents
 
@@ -23,6 +23,8 @@ The tour follows one investigation from start to finish: **Deviation #1, "Tablet
 ## 1. Home
 
 The landing page explains the five-step workflow and lists every recorded deviation with its progress. From here you can start a new investigation or open an existing one.
+
+**Deon**, the app's mascot, waves hello at the top of Home. Clicking him makes him wave again.
 
 The sidebar is the same on every page. It has links to **Home**, **All Deviations** and **Reports**, and an **Active Investigation** card that shows which deviation you are working on.
 
@@ -51,6 +53,8 @@ With a deviation selected, the AI can draft three things:
 - **Incident Summary**: a short factual summary and the key facts it found in the record.
 - **Potential Contributing Factors**: hypotheses grouped by category (Equipment, Human, Process…). Each one notes the part of the record it is based on.
 - **Investigation Questions**: questions for gathering evidence, each with a short rationale.
+
+Deon sits above the AI buttons and reacts to each request. He shows a thinking animation while the AI works, then reminds you to review the result ("Here's a preliminary suggestion. Please review and verify it before using it."). If a request fails, he looks confused and points you to the error message.
 
 The raw AI suggestions are kept apart from the **Human Review** section. There the investigator copies the suggestions into a draft, edits it, confirms they have reviewed it against the facts, and saves the reviewed findings.
 
