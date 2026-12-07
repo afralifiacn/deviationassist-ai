@@ -2,6 +2,10 @@
 
 An AI-assisted web application prototype for pharmaceutical deviation documentation and investigation.
 
+**👀 Just want to see it?** Read the [visual walkthrough with screenshots](docs/WALKTHROUGH.md). No setup needed.
+
+![DeviationAssist AI home page](docs/screenshots/01_home.png)
+
 ## 1. About the Project
 
 DeviationAssist AI is designed to assist users in documenting pharmaceutical manufacturing deviations and conducting structured preliminary investigations.
@@ -25,8 +29,8 @@ The application is intended as an educational and demonstrative decision-support
 - Streamlit
 - SQLite
 - Pandas
-- Existing LLM API
-- Python PDF generation library
+- Google Gemini API (`google-genai`)
+- fpdf2 (PDF report export)
 
 ## 4. Project Structure
 
@@ -105,6 +109,7 @@ The application should open in your default browser.
 
 Additional project documentation:
 
+- `docs/WALKTHROUGH.md` — Screenshot tour of the full investigation workflow.
 - `docs/PRD.md` — Product requirements and project scope.
 - `docs/TASK_DISTRIBUTION.md` — Team responsibilities and feature ownership.
 - `docs/AI_RULES.md` — Guidelines for AI coding assistants.
