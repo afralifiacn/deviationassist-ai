@@ -41,7 +41,7 @@ def _ok_capa_response(data: dict[str, Any], **extra: Any) -> dict[str, Any]:
             "requires_human_review": True,
             "human_verified": False,
             "disclaimer": ai_service.STANDARD_DISCLAIMER,
-            "model": "gemini-2.5-flash",
+            "model": "gemini-3.5-flash",
         },
     }
 
@@ -61,7 +61,7 @@ def _err_capa_response(error_msg: str) -> dict[str, Any]:
             "requires_human_review": True,
             "human_verified": False,
             "disclaimer": ai_service.STANDARD_DISCLAIMER,
-            "model": "gemini-2.5-flash",
+            "model": "gemini-3.5-flash",
         },
     }
 

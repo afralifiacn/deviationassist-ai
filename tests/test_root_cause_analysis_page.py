@@ -45,7 +45,7 @@ def _response(success: bool, data: dict | None = None, error: str | None = None)
             "requires_human_review": True,
             "human_verified": False,
             "disclaimer": ai_service.STANDARD_DISCLAIMER,
-            "model": "gemini-2.5-flash",
+            "model": "gemini-3.5-flash",
         },
     }
 
