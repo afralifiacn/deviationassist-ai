@@ -16,6 +16,7 @@ import streamlit as st
 
 from services import ai_service
 from services import database as shared_database
+from services import ui
 
 PRELIMINARY_STATUS = "Preliminary — Pending QA Review"
 
@@ -346,8 +347,8 @@ def _render_incident_details(deviation: dict[str, Any], dev_key: str) -> None:
             f"**Date:** {deviation.get('deviation_date') or deviation.get('date') or 'Not provided'}"
         )
         col2.markdown(f"**Category:** {deviation.get('category') or 'Not provided'}")
-        col2.markdown(f"**Severity:** {deviation.get('severity') or 'Not provided'}")
-        col3.markdown(f"**Status:** {deviation.get('status') or 'Not provided'}")
+        col2.markdown(f"**Severity:** {ui.severity_badge(deviation.get('severity'))}", unsafe_allow_html=True)
+        col3.markdown(f"**Status:** {ui.status_badge(deviation.get('status'))}", unsafe_allow_html=True)
         col3.markdown(
             "**Area / Equipment:** "
             f"{deviation.get('area_or_equipment') or deviation.get('equipment') or 'Not provided'}"
@@ -441,7 +442,7 @@ def _render_raw_ai_capa(entry: dict[str, Any]) -> None:
 
     col_corr, col_prev = st.columns(2)
     with col_corr:
-        with st.container(border=True):
+        with ui.card("ai_corrective"):
             st.markdown("### Corrective Actions (Immediate Issue)")
             st.caption("Suggested actions to correct the immediate problem.")
             corrective = data.get("corrective_actions") or []
@@ -453,7 +454,7 @@ def _render_raw_ai_capa(entry: dict[str, Any]) -> None:
                     st.caption(f"Target: {item['target']}")
 
     with col_prev:
-        with st.container(border=True):
+        with ui.card("ai_preventive"):
             st.markdown("### Preventive Actions (Recurrence Prevention)")
             st.caption("Suggested actions to prevent systemic recurrence.")
             preventive = data.get("preventive_actions") or []
@@ -495,7 +496,7 @@ def _render_action_editor_section(
         _init_widget(action_key, str(item.get("action") or ""))
         _init_widget(target_key, str(item.get("target") or ""))
 
-        with st.container(border=True):
+        with ui.card(f"{prefix}_{item_id}"):
             hdr_col, btn_col = st.columns([5, 1])
             hdr_col.markdown(f"**{action_label} #{idx}**")
             btn_col.button(
@@ -684,8 +685,18 @@ def _render_saved_summary(entry: dict[str, Any]) -> None:
 
 def render_capa_generator_page() -> None:
     """Render the CAPA Generator workflow page."""
-    st.set_page_config(page_title="CAPA Generator — DeviationAssist AI", layout="wide")
-    st.title("CAPA Generator")
+    st.set_page_config(
+        page_title="CAPA Generator — DeviationAssist AI",
+        layout="wide",
+        page_icon=ui.PAGE_ICON,
+    )
+    ui.apply_theme()
+    ui.page_header(
+        "CAPA Generator",
+        "Draft corrective and preventive actions from your findings, review each "
+        "one, then save the CAPA plan.",
+        step=4,
+    )
     st.warning(
         "**Preliminary Decision-Support Only:** "
         f"{ai_service.STANDARD_DISCLAIMER}"
@@ -714,12 +725,8 @@ def render_capa_generator_page() -> None:
     preselected_id = st.session_state.get("selected_deviation_id")
     default_index = keys.index(str(preselected_id)) if str(preselected_id) in keys else 0
 
-    selected_key = st.selectbox(
-        "Select Deviation Record",
-        options=keys,
-        index=default_index,
-        format_func=lambda k: labels[k],
-        key="capa_deviation_selector",
+    selected_key = ui.deviation_switcher(
+        keys, labels, default_index, key="capa_deviation_selector"
     )
     selected_deviation = deviations[keys.index(selected_key)]
 
@@ -770,3 +777,5 @@ def render_capa_generator_page() -> None:
 
 
 render_capa_generator_page()
+ui.step_nav(4)
+ui.footer()

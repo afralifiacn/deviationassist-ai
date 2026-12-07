@@ -1,0 +1,58 @@
+# DeviationAssist AI — app-wide visual theme.
+# Applies to every page without changing any page code.
+# Corporate look: deep teal and navy, clean borders.
+# Welcoming feel: rounded corners, warm off-white background, friendly typeface.
+
+[theme]
+base = "light"
+
+# Brand colours
+primaryColor = "#0E6E86"              # deep pharma teal: buttons, focus, active tabs
+backgroundColor = "#FAFBFC"           # warm off-white page
+secondaryBackgroundColor = "#EEF4F7"  # inputs, expanders, code chips
+textColor = "#1F2D3D"                 # soft navy-charcoal, easier on the eye than black
+linkColor = "#0E6E86"
+linkUnderline = false
+
+# Status colours, tuned to sit with the teal brand
+greenColor = "#2E8B57"
+orangeColor = "#D9822B"
+redColor = "#C2414B"
+blueColor = "#2B6CB0"
+
+# Typography: Plus Jakarta Sans (headings) + Inter (body)
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap, sans-serif"
+headingFont = "Plus Jakarta Sans:https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap, sans-serif"
+headingFontWeights = [700, 600, 600]
+headingFontSizes = ["2.1rem", "1.55rem", "1.25rem"]
+baseFontSize = 15
+codeBackgroundColor = "#E3EEF2"
+codeTextColor = "#0B5568"
+
+# Shape
+baseRadius = "0.65rem"
+buttonRadius = "0.5rem"
+borderColor = "#D6E1E8"
+showWidgetBorder = true
+showSidebarBorder = false
+
+# Tables
+dataframeBorderColor = "#DCE5EB"
+dataframeHeaderBackgroundColor = "#E6F0F4"
+dataframeHeaderTextColor = "#1F2D3D"
+
+# Charts (for the future dashboard)
+chartCategoricalColors = ["#0E6E86", "#D9822B", "#2E8B57", "#6B5BB5", "#C2414B", "#5A8FA8"]
+
+[theme.sidebar]
+backgroundColor = "#0F2A3D"           # deep navy navigation rail
+secondaryBackgroundColor = "#17394F"
+textColor = "#E8F0F5"
+primaryColor = "#6FC7D6"              # bright teal for the active page
+borderColor = "#24475E"
+codeBackgroundColor = "#17394F"
+
+[client]
+# Hide the Deploy button and developer-only menu items (rerun, clear cache).
+# Set to "auto" temporarily if you need those while developing.
+toolbarMode = "viewer"

@@ -138,6 +138,112 @@ SAMPLE_DEVIATIONS: tuple[dict[str, str], ...] = (
             "Backup dehumidifier engaged and QA environmental assessment completed."
         ),
     },
+    # Additional samples so dashboard charts show a realistic spread
+    # (status: Open 5, Under Investigation 3, Pending CAPA 2, Closed 1;
+    #  category: Equipment 4, Process 3, Documentation 2, Packaging 1, Environment 1).
+    # Dated before the samples above so those keep their newest-first order.
+    {
+        "title": "Tablet press compression force drift on station 3",
+        "description": (
+            "In-process checks on Glibenclamide 5mg Batch G-311 showed compression "
+            "force at station 3 drifting 12% below target over 40 minutes, with "
+            "tablet hardness trending toward the lower limit."
+        ),
+        "deviation_date": "2026-11-06",
+        "category": "Equipment",
+        "severity": "Major",
+        "status": "Open",
+        "area_or_equipment": "Tablet Press TP-03",
+        "product_or_batch": "Glibenclamide 5mg / Batch G-311",
+        "immediate_action": "Press stopped; tablets from the affected interval segregated.",
+    },
+    {
+        "title": "Overdue calibration on dissolution bath temperature probe",
+        "description": (
+            "During dissolution testing of Amlodipine 5mg Batch A-087, the analyst "
+            "found the bath temperature probe calibration had expired three days "
+            "earlier."
+        ),
+        "deviation_date": "2026-11-04",
+        "category": "Equipment",
+        "severity": "Minor",
+        "status": "Open",
+        "area_or_equipment": "QC Lab / Dissolution Bath DB-1",
+        "product_or_batch": "Amlodipine 5mg / Batch A-087",
+        "immediate_action": "Testing halted and bath tagged out of service pending calibration.",
+    },
+    {
+        "title": "Autoclave sterilization cycle aborted mid-run",
+        "description": (
+            "The sterilization cycle for Sterile Water for Injection Batch W-552 "
+            "aborted at minute 9 of 15 after a chamber pressure fault alarm; the "
+            "load did not complete the validated exposure time."
+        ),
+        "deviation_date": "2026-10-30",
+        "category": "Equipment",
+        "severity": "Critical",
+        "status": "Under Investigation",
+        "area_or_equipment": "Autoclave AC-2",
+        "product_or_batch": "Sterile Water for Injection / Batch W-552",
+        "immediate_action": "Load quarantined; engineering notified to inspect the pressure sensor.",
+    },
+    {
+        "title": "Granulation exceeded validated mixing time",
+        "description": (
+            "Wet granulation of Cetirizine 10mg Batch C-140 ran 4 minutes beyond the "
+            "validated mixing time because the timer was restarted after a pause."
+        ),
+        "deviation_date": "2026-11-02",
+        "category": "Process",
+        "severity": "Major",
+        "status": "Open",
+        "area_or_equipment": "High-Shear Granulator HSG-1",
+        "product_or_batch": "Cetirizine 10mg / Batch C-140",
+        "immediate_action": "Granules placed on QA hold pending particle size testing.",
+    },
+    {
+        "title": "Blend hold time exceeded before encapsulation",
+        "description": (
+            "Final blend of Omeprazole 20mg Batch O-219 was held 30 hours before "
+            "encapsulation, exceeding the 24-hour validated hold time due to a "
+            "scheduling conflict."
+        ),
+        "deviation_date": "2026-10-27",
+        "category": "Process",
+        "severity": "Minor",
+        "status": "Open",
+        "area_or_equipment": "Encapsulation Room 2",
+        "product_or_batch": "Omeprazole 20mg / Batch O-219",
+        "immediate_action": "Blend sampled for content uniformity before release to encapsulation.",
+    },
+    {
+        "title": "Fill weight out of limits on oral solution line",
+        "description": (
+            "Checkweigher data for Dextromethorphan Syrup Batch D-063 showed 18 "
+            "bottles below the minimum fill weight during the second hour of filling."
+        ),
+        "deviation_date": "2026-10-24",
+        "category": "Process",
+        "severity": "Major",
+        "status": "Under Investigation",
+        "area_or_equipment": "Liquid Filling Line L-2",
+        "product_or_batch": "Dextromethorphan Syrup / Batch D-063",
+        "immediate_action": "Underfilled bottles rejected; filling nozzles inspected and cleaned.",
+    },
+    {
+        "title": "Superseded SOP version found at weighing station",
+        "description": (
+            "During a GMP walkthrough, a superseded revision of the dispensing SOP "
+            "was found posted at the weighing booth used for Losartan 50mg Batch L-201."
+        ),
+        "deviation_date": "2026-10-20",
+        "category": "Documentation",
+        "severity": "Minor",
+        "status": "Pending CAPA",
+        "area_or_equipment": "Dispensary Weighing Booth 1",
+        "product_or_batch": "Losartan 50mg / Batch L-201",
+        "immediate_action": "Superseded copy removed and current revision posted.",
+    },
 )
 
 _CREATE_DEVIATIONS_TABLE_SQL = """
