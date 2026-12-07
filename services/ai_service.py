@@ -22,7 +22,7 @@ from google.genai import errors as genai_errors
 from google.genai import types as genai_types
 
 DEFAULT_PROVIDER = "gemini"
-DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash"
 DEFAULT_TIMEOUT_SECONDS = 30
 MIN_DESCRIPTION_LENGTH = 15
 PROJECT_ENV_PATH = Path(__file__).resolve().parent.parent / ".env"

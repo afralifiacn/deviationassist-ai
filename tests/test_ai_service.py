@@ -38,7 +38,7 @@ def isolated_ai_env(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(ai_service, "load_dotenv", lambda *args, **kwargs: False)
     monkeypatch.setenv("LLM_PROVIDER", "gemini")
     monkeypatch.setenv("GEMINI_API_KEY", "test-fake-key-12345")
-    monkeypatch.setenv("LLM_MODEL", "gemini-2.5-flash")
+    monkeypatch.setenv("LLM_MODEL", "gemini-3.5-flash")
     monkeypatch.setenv("LLM_TIMEOUT_SECONDS", "30")
 
 

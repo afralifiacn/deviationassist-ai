@@ -43,7 +43,7 @@ def _ok_response(task: str, data: dict, **extra: object) -> dict:
             "requires_human_review": True,
             "human_verified": False,
             "disclaimer": ai_service.STANDARD_DISCLAIMER,
-            "model": "gemini-2.5-flash",
+            "model": "gemini-3.5-flash",
         },
     }
 
@@ -63,7 +63,7 @@ def _err_response(task: str, error_msg: str) -> dict:
             "requires_human_review": True,
             "human_verified": False,
             "disclaimer": ai_service.STANDARD_DISCLAIMER,
-            "model": "gemini-2.5-flash",
+            "model": "gemini-3.5-flash",
         },
     }
 
