@@ -110,6 +110,7 @@ The application should open in your default browser.
 Additional project documentation:
 
 - `docs/WALKTHROUGH.md` — Screenshot tour of the full investigation workflow.
+- `docs/PRESENTATION.md` — Presentation guide: speaker split, demo flow and talking points per feature.
 - `docs/PRD.md` — Product requirements and project scope.
 - `docs/TASK_DISTRIBUTION.md` — Team responsibilities and feature ownership.
 - `docs/AI_RULES.md` — Guidelines for AI coding assistants.
